@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pflege-Leistungsnachweis Web-App</title>
+    <!-- pdfmake Bibliotheken direkt vom CDN laden -->
+    <script src="https://cloudflare.com"></script>
+    <script src="https://cloudflare.com"></script>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; background-color: #f9f9f9; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        input, select, button { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; }
+        button { background-color: #007bff; color: white; border: none; font-weight: bold; cursor: pointer; }
+        #sig-canvas { border: 2px dashed #ccc; background: #fff; cursor: crosshair; touch-action: none; }
+    </style>
+</head>
+<body>
+    <h2>Ambulante Pflege: Leistungsquittierung (Serverless)</h2>
+    
+    <div class="card">
+        <h3>1. Stammdaten</h3>
+        <label>Name des Klienten:</label>
+        <input type="text" id="clientName" value="Max Mustermann">
+        <label>Abrechnungsmonat:</label>
+        <input type="text" id="monthYear" value="Juni 2026">
+    </div>
+
+    <div class="card">
+        <h3>2. Digitale Unterschrift des Klienten</h3>
+        <canvas id="sig-canvas" width="400" height="150"></canvas>
+        <button type="button" id="clear-btn" style="background-color: #6c757d;">Unterschrift zurücksetzen</button>
+    </div>
+
+    <button id="submit-btn" style="background-color: #28a745; font-size: 16px;">Leistungsnachweis lokal generieren & herunterladen</button>
+
+    <script src="app.js"></script>
+</body>
+</html>
